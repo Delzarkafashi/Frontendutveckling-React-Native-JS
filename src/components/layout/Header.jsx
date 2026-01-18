@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    minHeight: 110,
+    minHeight: 80,
   },
   searchWrap: {
     flex: 1,

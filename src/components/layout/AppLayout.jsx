@@ -7,15 +7,15 @@ import HomeScreen from "../../screens/HomeScreen";
 export default function AppLayout() {
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.page}>
+      <ScrollView contentContainerStyle={styles.page}>
         <Header />
 
-        <ScrollView contentContainerStyle={styles.main}>
+        <View style={styles.main}>
           <HomeScreen />
-        </ScrollView>
+        </View>
 
         <Footer />
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -25,16 +25,14 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.bg,
   },
+
   page: {
-    flex: 1,
-    width: "100%",
-  },
-  main: {
     flexGrow: 1,
+  },
+
+  main: {
+    minHeight: 700,
     backgroundColor: colors.surface,
-    paddingTop: 16,
-    paddingRight: 16,
-    paddingBottom: 16,
-    paddingLeft: 16,
+    padding: 16,
   },
 });
