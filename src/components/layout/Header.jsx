@@ -6,7 +6,7 @@ import DarkToggle from "../ui/DarkToggle";
 import AuthButtons from "../ui/AuthButtons";
 import NavMenu from "../ui/NavMenu";
 
-export default function Header() {
+export default function Header({ current, onNavigate }) {
   return (
     <View style={styles.header}>
       <View style={styles.inner}>
@@ -23,7 +23,8 @@ export default function Header() {
       </View>
 
       <View style={styles.menuRow}>
-        <NavMenu />
+        {/* användar props här */}
+        <NavMenu current={current} onNavigate={onNavigate} />
       </View>
     </View>
   );
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    minHeight: 110,
+    minHeight: 80,
   },
   searchWrap: {
     flex: 1,

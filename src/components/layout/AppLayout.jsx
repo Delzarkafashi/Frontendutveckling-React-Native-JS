@@ -1,40 +1,51 @@
 import { SafeAreaView, ScrollView, StyleSheet, View } from "react-native";
+import { useState } from "react";
 import { colors } from "../../theme/colors";
 import Header from "./Header";
 import Footer from "./Footer";
+
 import HomeScreen from "../../screens/HomeScreen";
+import ProductsScreen from "../../screens/ProductsScreen";
+import ContactScreen from "../../screens/ContactScreen";
 
 export default function AppLayout() {
+  const [screen, setScreen] = useState("home");
+
+  function renderScreen() {
+    if (screen === "products") return <ProductsScreen />;
+    if (screen === "contact") return <ContactScreen />;
+    return <HomeScreen />;
+  }
+
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.page}>
-        <Header />
+      <ScrollView contentContainerStyle={styles.page}>
+        <Header current={screen} onNavigate={setScreen} />
 
-        <ScrollView contentContainerStyle={styles.main}>
-          <HomeScreen />
-        </ScrollView>
+        <View style={styles.main}>
+          {renderScreen()}
+        </View>
 
         <Footer />
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
+
 
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: colors.bg,
   },
+
   page: {
-    flex: 1,
-    width: "100%",
-  },
-  main: {
     flexGrow: 1,
+  },
+
+  main: {
+    minHeight: 700,
     backgroundColor: colors.surface,
-    paddingTop: 16,
-    paddingRight: 16,
-    paddingBottom: 16,
-    paddingLeft: 16,
+    padding: 16,
   },
 });
