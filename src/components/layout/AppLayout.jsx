@@ -1,17 +1,29 @@
 import { SafeAreaView, ScrollView, StyleSheet, View } from "react-native";
+import { useState } from "react";
 import { colors } from "../../theme/colors";
 import Header from "./Header";
 import Footer from "./Footer";
+
 import HomeScreen from "../../screens/HomeScreen";
+import ProductsScreen from "../../screens/ProductsScreen";
+import ContactScreen from "../../screens/ContactScreen";
 
 export default function AppLayout() {
+  const [screen, setScreen] = useState("home");
+
+  function renderScreen() {
+    if (screen === "products") return <ProductsScreen />;
+    if (screen === "contact") return <ContactScreen />;
+    return <HomeScreen />;
+  }
+
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.page}>
-        <Header />
+        <Header current={screen} onNavigate={setScreen} />
 
         <View style={styles.main}>
-          <HomeScreen />
+          {renderScreen()}
         </View>
 
         <Footer />
@@ -19,6 +31,7 @@ export default function AppLayout() {
     </SafeAreaView>
   );
 }
+
 
 const styles = StyleSheet.create({
   safe: {

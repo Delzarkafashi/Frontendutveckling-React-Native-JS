@@ -1,18 +1,27 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { colors } from "../../theme/colors";
 
-export default function NavMenu() {
+export default function NavMenu({ current, onNavigate }) {
   return (
     <View style={styles.menu}>
-      <Pressable style={[styles.link, styles.active]} onPress={() => {}}>
+      <Pressable
+        style={[styles.link, current === "home" && styles.active]}
+        onPress={() => onNavigate("home")}
+      >
         <Text style={styles.text}>Home</Text>
       </Pressable>
 
-      <Pressable style={styles.link} onPress={() => {}}>
+      <Pressable
+        style={[styles.link, current === "products" && styles.active]}
+        onPress={() => onNavigate("products")}
+      >
         <Text style={styles.text}>Produkter</Text>
       </Pressable>
 
-      <Pressable style={styles.link} onPress={() => {}}>
+      <Pressable
+        style={[styles.link, current === "contact" && styles.active]}
+        onPress={() => onNavigate("contact")}
+      >
         <Text style={styles.text}>Kontakt</Text>
       </Pressable>
     </View>

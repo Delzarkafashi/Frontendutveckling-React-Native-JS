@@ -105,17 +105,11 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    flex: 1,
-    backgroundColor: colors.card,
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: colors.line,
-    shadowColor: "#000",
-    shadowOpacity: 0.25,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 6,
+  backgroundColor: colors.card,
+  borderRadius: 12,
+  padding: 12,
+  borderWidth: 1,
+  borderColor: colors.line,
   },
 
   title: {
