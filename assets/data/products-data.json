@@ -5,11 +5,11 @@
       "name": "Sommartröja Tunn",
       "category": "tröja",
       "season": "sommar",
-      "colors": ["röd", "svart", "vit"],
+      "colors": ["svart", "vit"],
       "sizes": ["S", "M", "L"],
       "basePrice": 199,
       "discountPercent": 10,
-      "image": "assets/images/Sommartröja Tunn röd.png",
+      "image": "SommartrojaTunnRod.png",
       "inStock": true,
       "description": "Tunn och luftig sommartröja i mjuk bomullsblandning som håller dig sval under varma dagar, perfekt till både vardag och strandpromenader."
     },
@@ -22,7 +22,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 249,
       "discountPercent": 0,
-      "image": "assets/images/Sommartröja Sport röd.png",
+      "image": "SommartrojaSportRod.png",
       "inStock": true,
       "description": "Lätt sporttröja med snabbtorkande material som andas, perfekt för träning utomhus eller aktiva dagar när du vill känna dig fri och bekväm."
     },
@@ -35,7 +35,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 399,
       "discountPercent": 15,
-      "image": "assets/images/Sommarjacka Tunn röd.png",
+      "image": "SommarjackaTunnRod.png",
       "inStock": true,
       "description": "Lätt fodrad sommarjacka som skyddar mot svala kvällar och lätta vindar, enkel att bära med sig och matcha med dina favoritkläder."
     },
@@ -45,10 +45,10 @@
       "category": "jacka",
       "season": "sommar",
       "colors": ["röd", "svart", "vit"],
-      "sizes": ["S",  "L"],
+      "sizes": ["S", "L"],
       "basePrice": 449,
       "discountPercent": 5,
-      "image": "assets/images/Vindjacka Sommar röd.png",
+      "image": "VindjackaSommarRod.png",
       "inStock": false,
       "description": "Tunn vindjacka som står emot blåst vid strandpromenader och cykelturer, med praktiska fickor och huva för extra skydd när vädret skiftar."
     },
@@ -61,7 +61,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 199,
       "discountPercent": 0,
-      "image": "assets/images/Sommarshorts röd.png",
+      "image": "SommarshortsRod.png",
       "inStock": true,
       "description": "Bekväma sommarshorts i mjukt tyg med lagom längd, perfekta för stranden, grillkvällar och avslappnade dagar hemma eller på semestern."
     },
@@ -74,7 +74,7 @@
       "sizes": ["S", "M"],
       "basePrice": 249,
       "discountPercent": 10,
-      "image": "assets/images/Sommarträningsbyxa röd.png",
+      "image": "SommartraningsbyxaRod.png",
       "inStock": true,
       "description": "Lätta träningsbyxor med resår i midjan och smal passform, framtagna för löpning, promenader och annan rörelse under varma sommardagar."
     },
@@ -87,7 +87,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 299,
       "discountPercent": 0,
-      "image": "assets/images/Lätta Sommarskor röd.png",
+      "image": "LattaSommarskorRod.png",
       "inStock": true,
       "description": "Ventilerande sommarskor med mjuk sula som ger skön komfort hela dagen, perfekta för citypromenader, resor och vardagsbruk i varmt väder."
     },
@@ -100,7 +100,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 349,
       "discountPercent": 5,
-      "image": "assets/images/Sommarsneakers röd.png",
+      "image": "SommarsneakersRod.png",
       "inStock": true,
       "description": "Snygga sommarsneakers i klassisk modell med lätt ovandel, passar lika bra till jeans som shorts och ger en sportig, fräsch känsla."
     },
@@ -113,7 +113,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 299,
       "discountPercent": 10,
-      "image": "assets/images/Hösttröja Tjock röd.png",
+      "image": "HosttrojaTjockRod.png",
       "inStock": true,
       "description": "Tjock och varm hösttröja i mjuk kvalitet som håller kylan borta, perfekt lager över t-shirt när temperaturen börjar sjunka."
     },
@@ -126,7 +126,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 349,
       "discountPercent": 0,
-      "image": "assets/images/Hösttröja Stickad röd.png",
+      "image": "HosttrojaStickadRod.png",
       "inStock": false,
       "description": "Klassisk stickad tröja med mjukt garn och tidlös design, passar lika bra på jobbet som hemma i soffan under kyliga höstkvällar."
     },
@@ -139,7 +139,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 599,
       "discountPercent": 20,
-      "image": "assets/images/Höstjacka Klassisk röd.png",
+      "image": "Hostjacka-Klassisk-rod.png",
       "inStock": true,
       "description": "Stilren höstjacka i klassisk modell med diskreta detaljer, värmande foder och praktiska fickor, ett säkert kort för vardag och jobb."
     },
@@ -149,10 +149,10 @@
       "category": "jacka",
       "season": "höst",
       "colors": ["röd", "svart", "vit"],
-      "sizes": [ "M", "L"],
+      "sizes": ["M", "L"],
       "basePrice": 649,
       "discountPercent": 10,
-      "image": "assets/images/Höstjacka Tjock röd.png",
+      "image": "HostjackaTjockRod.png",
       "inStock": true,
       "description": "Extra varm höstjacka med mjukt innerfoder som står emot blåst och lätt regn, perfekt som övergångsjacka innan vintern kommer på allvar."
     },
@@ -165,7 +165,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 399,
       "discountPercent": 0,
-      "image": "assets/images/Höstjeans röd.png",
+      "image": "HostjeansRod.png",
       "inStock": true,
       "description": "Robusta jeans i lite tjockare denim som passar kyligare dagar, med klassisk passform som funkar till både sneakers och kängor."
     },
@@ -174,11 +174,11 @@
       "name": "Höstchinos",
       "category": "byxa",
       "season": "höst",
-      "colors": ["röd", "svart", "vit"],
+      "colors": ["svart", "vit"],
       "sizes": ["S", "M", "L"],
       "basePrice": 449,
       "discountPercent": 5,
-      "image": "assets/images/Höstchinos röd.png",
+      "image": "Hostchinosvart.png",
       "inStock": true,
       "description": "Mjuka chinos i höstvänligt material med lite stretch för extra komfort, stilrena nog för kontoret men lika sköna till vardags."
     },
@@ -191,7 +191,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 499,
       "discountPercent": 15,
-      "image": "assets/images/Vattentåliga Höstskor röd.png",
+      "image": "VattentaligaHostskorRod.png",
       "inStock": true,
       "description": "Vattentåliga skor med greppvänlig sula, gjorda för regniga höstdagar och blöta promenadstråk, samtidigt lätta nog för vardagsanvändning."
     },
@@ -204,7 +204,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 549,
       "discountPercent": 0,
-      "image": "assets/images/Höstkängor röd.png",
+      "image": "HostkangorRod.png",
       "inStock": false,
       "description": "Rejäla höstkängor med stabil sula och skön passform, gjorda för längre promenader i kyligt väder och ojämnt underlag."
     },
@@ -217,7 +217,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 249,
       "discountPercent": 10,
-      "image": "assets/images/Vårtröja Lätt röd.png",
+      "image": "VartrojaLattRod.png",
       "inStock": true,
       "description": "Lätt vårtröja i mjukt tyg som passar perfekt när solen tittar fram, enkel att bära under jacka eller ensam."
     },
@@ -230,7 +230,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 299,
       "discountPercent": 0,
-      "image": "assets/images/Vårtröja Bomull röd.png",
+      "image": "VartrojaBomullRod.png",
       "inStock": true,
       "description": "Klassisk bomullströja för vårsäsongen, lagom tjock och väldigt bekväm, perfekt lager när du inte vill frysa men ändå känna dig lättklädd."
     },
@@ -239,11 +239,11 @@
       "name": "Vårjacka Lätt",
       "category": "jacka",
       "season": "vår",
-      "colors": ["röd",  "vit"],
+      "colors": ["röd", "vit"],
       "sizes": ["S", "M", "L"],
       "basePrice": 499,
       "discountPercent": 15,
-      "image": "assets/images/Vårjacka Lätt röd.png",
+      "image": "VarjackaLattRoda.png",
       "inStock": true,
       "description": "Smidig vårjacka som skyddar mot kyliga vindar men ändå känns tunn och följsam, perfekt för pendling, promenader och vardagsliv."
     },
@@ -256,7 +256,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 549,
       "discountPercent": 5,
-      "image": "assets/images/Vårjacka Parka röd.png",
+      "image": "VarjackaParkaRod.png",
       "inStock": false,
       "description": "Längre vårparka med dragsko i midjan och praktisk huva, ger extra värme under kyliga morgnar och sena kvällar."
     },
@@ -269,7 +269,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 349,
       "discountPercent": 0,
-      "image": "assets/images/Vårjeans röd.png",
+      "image": "VarjeansRod.png",
       "inStock": true,
       "description": "Jeans i lite lättare denim med bekväm passform, perfekta när vintern släpper taget och du vill ha något mellan tjocka byxor och shorts."
     },
@@ -282,7 +282,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 399,
       "discountPercent": 10,
-      "image": "assets/images/Vårslacks röd.png",
+      "image": "VarslacksRod.png",
       "inStock": true,
       "description": "Stilrena slacks i tunt tyg som funkar både till kontoret och efter jobbet, sköna att bära hela dagen utan att kännas varma."
     },
@@ -295,7 +295,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 399,
       "discountPercent": 5,
-      "image": "assets/images/Vårskor Lätt röd.png",
+      "image": "VarskorLattaRod.png",
       "inStock": true,
       "description": "Bekväma vårskor med flexibel sula och luftig ovandel, perfekta för långa promenader när gatorna äntligen är fria från snö och slask."
     },
@@ -308,7 +308,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 449,
       "discountPercent": 0,
-      "image": "assets/images/Vårskor Sneakers röd.png",
+      "image": "VarskorSneakersRod.png",
       "inStock": false,
       "description": "Fräscha vårsneakers i modern design, lätta att matcha med jeans eller chinos och perfekta när du vill ha en sportig vardagsstil."
     },
@@ -321,7 +321,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 399,
       "discountPercent": 20,
-      "image": "assets/images/Vintertröja Ull röd.png",
+      "image": "VintertrojaUllRod.png",
       "inStock": true,
       "description": "Varm ulltröja som håller kroppen behagligt varm även under kalla vinterdagar, perfekt som lager under jacka eller ensam inomhus."
     },
@@ -334,7 +334,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 349,
       "discountPercent": 10,
-      "image": "assets/images/Vintertröja Fleece röd.png",
+      "image": "VintertrojaFleeceRod.png",
       "inStock": false,
       "description": "Mjuk fleecetröja som ger snabb värme och är skön att bära både hemma och ute, perfekt för lager på lager under vintern."
     },
@@ -347,9 +347,9 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 899,
       "discountPercent": 25,
-      "image": "assets/images/Vinterjacka Tjock röd.png",
+      "image": "VinterjackaTjockRod.png",
       "inStock": true,
-      "description": "Riktigt varm vinterjacka med tjockt foder, vind- och vattentåligt yttertyg samt huva, skapad för kalla dagar och snöiga promenader."
+      "description": "Riktigt varm vinterjacka med tjockt foder, vind och vattentåligt yttertyg samt huva, skapad för kalla dagar och snöiga promenader."
     },
     {
       "id": "vinter-jacka-2",
@@ -360,7 +360,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 949,
       "discountPercent": 15,
-      "image": "assets/images/Vinterparkas röd.png",
+      "image": "VinterparkasRod.png",
       "inStock": true,
       "description": "Lång vinterparka som skyddar både överkropp och lår mot kyla, med många fickor och justerbar huva för extra komfort."
     },
@@ -373,7 +373,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 499,
       "discountPercent": 10,
-      "image": "assets/images/Vinterbyxor Fodrade röd.png",
+      "image": "VinterbyxorFodradeRod.png",
       "inStock": true,
       "description": "Fodrade vinterbyxor som håller benen varma i snö och kyla, perfekta för promenader, pulkaåkning eller andra aktiviteter utomhus."
     },
@@ -386,7 +386,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 549,
       "discountPercent": 5,
-      "image": "assets/images/Vinterjeans röd.png",
+      "image": "VinterjeansRod.png",
       "inStock": false,
       "description": "Jeans med insida i mjukt material som ger extra värme, perfekt när du vill se vardaglig ut men ändå slippa frysa om benen."
     },
@@ -399,7 +399,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 699,
       "discountPercent": 20,
-      "image": "assets/images/Vinterkängor röd.png",
+      "image": "VinterkangorRod.png",
       "inStock": true,
       "description": "Robusta vinterkängor med varmt foder och grov sula som ger bra grepp på snö och is, perfekta för nordiskt vinterklimat."
     },
@@ -412,7 +412,7 @@
       "sizes": ["S", "M", "L"],
       "basePrice": 749,
       "discountPercent": 10,
-      "image": "assets/images/Vinterstövlar röd.png",
+      "image": "VinterstovlarRod.png",
       "inStock": true,
       "description": "Varma vinterstövlar med hög skaft och mjuk insida, håller fötterna torra och bekväma även vid längre promenader i kyla och snö."
     }

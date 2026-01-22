@@ -1,101 +1,110 @@
-import { useMemo, useState } from "react";
-import { Pressable, StyleSheet, Text, View, Image } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View, } from "react-native";
+import { useState } from "react";
 import { colors } from "../../theme/colors";
 import { calcDiscountPrice } from "../../functions/calcDiscountPrice";
+import { getProductImageSource, getShortDescription } from "../../utils/productCardHelpers";
+import { getImageSourceByColor } from "../../utils/productImageHelpers";
 
-export default function ProductCard() {
-  const product = {
-    id: "vinter-sko-2",
-    name: "Vinterstovlar",
-    colors: ["rod", "svart", "vit"],
-    sizes: ["S", "M", "L"],
-    basePrice: 749,
-    discountPercent: 10,
-    description: "Varma vinterstovlar med bra grepp for kalla dagar.",
-    inStock: true,
-    image: require("../../../assets/images/Vinterstovlar_vit.png"),
-  };
 
-  const [inStock, setInStock] = useState(product.inStock);
+export default function ProductCard({ product }) {
+  if (!product) return null;
 
-  const discountedPrice = useMemo(() => calcDiscountPrice(product), []);
+  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+  const imgSource = getImageSourceByColor(product.image, selectedColor);
+  const shortDesc = getShortDescription(product.description, 10);
+
+  const discounted = calcDiscountPrice(product);
+  const hasDiscount = product.discountPercent > 0;
+  const isOut = !product.inStock;
 
   return (
-    <View style={styles.parent} accessibilityLabel={`Produkt ${product.name}`}>
-      <View style={styles.card}>
+    <View style={styles.parent}>
+      <View style={[styles.card, isOut && styles.cardOut]}>
         <Text style={styles.title}>{product.name}</Text>
-
-        <View style={styles.imageBox}>
-          {product.discountPercent > 0 && (
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>-{product.discountPercent}%</Text>
-            </View>
-          )}
-
-          <Image
-            source={product.image}
-            style={[styles.image, !inStock && styles.imageOut]}
-            resizeMode="contain"
-            blurRadius={!inStock ? 2 : 0}
-          />
-
-          {!inStock && (
+        <View style={styles.imageWrap}>
+          <View style={[styles.badge, !hasDiscount && styles.badgeHidden]}>
+            <Text style={styles.badgeText}>-{product.discountPercent}%</Text>
+          </View>
+          <Image source={imgSource} style={styles.image} resizeMode="cover" />
+          {isOut ? (
             <View style={styles.outOverlay}>
               <Text style={styles.outText}>Slut i lager</Text>
             </View>
-          )}
+          ) : null}
         </View>
-
-        <Text style={styles.desc}>{product.description}</Text>
-
-        <View style={styles.priceBox}>
-          {product.discountPercent > 0 && (
-            <Text style={styles.originalPrice}>{product.basePrice} kr</Text>
-          )}
-          <Text style={styles.discountedPrice}>
-            {product.discountPercent > 0 ? discountedPrice : product.basePrice} kr
+        <View style={styles.descWrap}>
+          <Text style={styles.desc} numberOfLines={3}>
+            {shortDesc}
           </Text>
         </View>
 
-        <Text style={styles.stock}>
-          {inStock ? "Produkten finns i lager." : "Produkten är slut i lager."}
-        </Text>
-
-        <View style={styles.inlineRow}>
-          <Text style={styles.inlineTitle}>Storlek:</Text>
-          <View style={styles.inlineValues}>
-            {product.sizes.map((size) => (
-              <View key={size} style={styles.sizeChip}>
-                <Text style={styles.sizeText}>{size}</Text>
-              </View>
-            ))}
+        <View style={styles.priceWrap}>
+          <Text
+            style={[
+              styles.originalPrice,
+              !hasDiscount && styles.originalPricePlaceholder,
+            ]}
+          >
+            {product.basePrice} kr
+          </Text>
+          <Text style={styles.discountedPrice}>{discounted} kr</Text>
+        </View>
+        <View style={styles.metaWrap}>
+          <View style={styles.block}>
+            <Text style={styles.label}>Storlek:</Text>
+            <View style={styles.rowGap}>
+              {["S", "M", "L"].map((size) => {
+                const unavailable = !product.sizes.includes(size);
+                return (
+                  <View
+                    key={size}
+                    style={[styles.sizeBtn, unavailable && styles.sizeUnavailable]}
+                  >
+                    <Text style={styles.sizeText}>{size}</Text>
+                    {unavailable ? <View style={styles.unavailableLine} /> : null}
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+          <View style={styles.block}>
+            <Text style={styles.label}>Ej tillgängliga:</Text>
+            <View style={styles.rowGap}>
+              {["röd", "svart", "vit"].map((color) => {
+                const unavailable = !product.colors.includes(color);
+                return (
+                  <Pressable
+                    key={color}
+                    disabled={unavailable}
+                    onPress={() => setSelectedColor(color)}
+                    style={[
+                      styles.colorDot,
+                      color === "röd" && styles.red,
+                      color === "svart" && styles.black,
+                      color === "vit" && styles.white,
+                      unavailable && styles.colorUnavailable,
+                    ]}
+                  >
+                    {unavailable && (
+                      <>
+                        <View style={styles.crossLine1} />
+                        <View style={styles.crossLine2} />
+                      </>
+                    )}
+                  </Pressable>
+                );
+              })}
+            </View>
           </View>
         </View>
-
-        <View style={styles.inlineRow}>
-          <Text style={styles.inlineTitle}>Farg:</Text>
-          <View style={styles.inlineValues}>
-            {product.colors.map((c) => (
-              <View
-                key={c}
-                style={[
-                  styles.colorDot,
-                  c === "rod" && styles.red,
-                  c === "svart" && styles.black,
-                  c === "vit" && styles.white,
-                ]}
-              />
-            ))}
-          </View>
-        </View>
-
-        <Pressable style={styles.btn} onPress={() => setInStock((p) => !p)}>
-          <Text style={styles.btnText}>Köp</Text>
+        <Pressable style={styles.buyBtn} onPress={() => {}}>
+          <Text style={styles.buyText}>Köp</Text>
         </Pressable>
       </View>
     </View>
   );
 }
+
 
 const styles = StyleSheet.create({
   parent: {
@@ -103,59 +112,41 @@ const styles = StyleSheet.create({
     height: 560,
     alignSelf: "center",
   },
-
   card: {
-  backgroundColor: colors.card,
-  borderRadius: 12,
-  padding: 12,
-  borderWidth: 1,
-  borderColor: colors.line,
+    flex: 1,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: 12,
+    paddingTop: 12,
+    paddingRight: 12,
+    paddingBottom: 12,
+    paddingLeft: 12,
   },
-
+  cardOut: {
+    opacity: 0.92,
+  },
   title: {
-    color: colors.fg,
-    fontSize: 18,
-    fontWeight: "700",
     textAlign: "center",
+    fontWeight: "700",
+    fontSize: 18,
+    color: colors.fg,
     marginBottom: 10,
+    minHeight: 24,
   },
-
-  imageBox: {
-    height: 220,
+  imageWrap: {
+    alignSelf: "center",
+    width: 170,
+    height: 190,
     borderRadius: 8,
-    alignItems: "center",
-    justifyContent: "center",
     overflow: "hidden",
     position: "relative",
     marginBottom: 10,
   },
-
   image: {
     width: "100%",
     height: "100%",
   },
-
-  imageOut: {
-    opacity: 0.55,
-  },
-
-  badge: {
-    position: "absolute",
-    top: 10,
-    left: 55,
-    backgroundColor: "#e11d48",
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    zIndex: 2,
-  },
-
-  badgeText: {
-    color: "#fff",
-    fontWeight: "700",
-    fontSize: 12,
-  },
-
   outOverlay: {
     position: "absolute",
     top: 0,
@@ -164,116 +155,171 @@ const styles = StyleSheet.create({
     bottom: 0,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(0,0,0,0.35)",
-    zIndex: 3,
+    backgroundColor: "rgba(0,0,0,0.45)",
   },
-
   outText: {
-    color: "#fff",
-    fontWeight: "700",
-    backgroundColor: "rgba(0,0,0,0.55)",
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    color: "#ffffff",
+    fontWeight: "800",
+    paddingTop: 8,
+    paddingRight: 12,
+    paddingBottom: 8,
+    paddingLeft: 12,
     borderRadius: 6,
+    backgroundColor: "rgba(0,0,0,0.55)",
+  },
+  badge: {
+    position: "absolute",
+    top: 10,
+    left: 6,
+    paddingTop: 4,
+    paddingRight: 10,
+    paddingBottom: 4,
+    paddingLeft: 10,
+    borderRadius: 999,
+    backgroundColor: "#e11d48",
+    zIndex: 2,
+  },
+  badgeHidden: {
+    opacity: 0,
+  },
+  badgeText: {
+    color: "#ffffff",
+    fontWeight: "800",
+    fontSize: 12,
   },
 
-  desc: {
-    color: colors.muted,
-    textAlign: "center",
-    fontSize: 13,
+  descWrap: {
+    minHeight: 54,
+    justifyContent: "center",
     marginBottom: 10,
-    paddingHorizontal: 8,
+  },
+  desc: {
+    textAlign: "center",
+    color: colors.muted,
+    paddingRight: 8,
+    paddingLeft: 8,
     lineHeight: 18,
   },
 
-  priceBox: {
+  priceWrap: {
+    minHeight: 54,
     alignItems: "center",
-    gap: 4,
-    marginBottom: 6,
+    justifyContent: "center",
+    marginBottom: 12,
   },
-
   originalPrice: {
     color: "#e11d48",
     textDecorationLine: "line-through",
-    fontSize: 13,
+    fontWeight: "700",
+    marginBottom: 4,
   },
-
+  originalPricePlaceholder: {
+    opacity: 0,
+  },
   discountedPrice: {
     color: colors.fg,
-    fontWeight: "700",
-    fontSize: 16,
+    fontWeight: "800",
+    fontSize: 17,
   },
 
-  stock: {
-    color: colors.muted,
-    textAlign: "center",
-    fontSize: 12,
-    marginBottom: 12,
+  metaWrap: {
+    minHeight: 120,
+    justifyContent: "center",
   },
-
-  inlineRow: {
-    flexDirection: "row",
+  block: {
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
     marginBottom: 10,
   },
-
-  inlineTitle: {
+  label: {
     color: colors.fg,
-    fontSize: 13,
     fontWeight: "700",
+    marginBottom: 6,
   },
-
-  inlineValues: {
+  rowGap: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
+    flexWrap: "wrap",
+    gap: 10,
+    justifyContent: "center",
   },
 
-  sizeChip: {
+  sizeBtn: {
+    paddingTop: 6,
+    paddingRight: 12,
+    paddingBottom: 6,
+    paddingLeft: 12,
     borderWidth: 1,
     borderColor: colors.line,
     backgroundColor: colors.surface,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    minWidth: 34,
+    borderRadius: 6,
+    position: "relative",
+    overflow: "hidden",
+    minWidth: 38,
     alignItems: "center",
   },
-
   sizeText: {
     color: colors.fg,
-    fontSize: 12,
     fontWeight: "700",
+  },
+  sizeUnavailable: {
+    opacity: 0.6,
+  },
+  unavailableLine: {
+    position: "absolute",
+    left: 6,
+    right: 6,
+    top: "50%",
+    height: 2,
+    backgroundColor: "#e11d48",
   },
 
   colorDot: {
-    width: 18,
-    height: 18,
+    width: 20,
+    height: 20,
     borderRadius: 999,
     borderWidth: 2,
     borderColor: colors.line,
   },
+  red: {
+    backgroundColor: "red",
+  },
+  black: {
+    backgroundColor: "black",
+  },
+  white: {
+    backgroundColor: "white",
+  },
 
-  red: { backgroundColor: "red" },
-  black: { backgroundColor: "black" },
-  white: { backgroundColor: "white" },
-
-  btn: {
-    marginTop: "auto",
+  buyBtn: {
+    height: 42,
     borderWidth: 1,
     borderColor: colors.line,
-    backgroundColor: "#3e5ea3",
+    backgroundColor: "#2f4a84",
     borderRadius: 8,
-    height: 44,
     alignItems: "center",
     justifyContent: "center",
+    marginTop: "auto",
+  },
+  buyText: {
+    color: colors.fg,
+    fontWeight: "800",
+  },
+  crossLine1: {
+    position: "absolute",
+    width: "100%",
+    height: 2,
+    backgroundColor: colors.line,
+    top: "50%", 
+    transform: [{ rotate: "45deg" }],
   },
 
-  btnText: {
-    color: "#fff",
-    fontWeight: "700",
-    fontSize: 14,
+  crossLine2: {
+    position: "absolute",
+    width: "100%",
+    height: 2,
+    backgroundColor: colors.line,
+    top: "50%", 
+    transform: [{ rotate: "-45deg" }],
   },
+
 });
