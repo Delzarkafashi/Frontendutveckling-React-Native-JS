@@ -5,7 +5,7 @@
       "name": "Sommartröja Tunn",
       "category": "tröja",
       "season": "sommar",
-      "colors": ["röd", "svart", "vit"],
+      "colors": ["svart", "vit"],
       "sizes": ["S", "M", "L"],
       "basePrice": 199,
       "discountPercent": 10,

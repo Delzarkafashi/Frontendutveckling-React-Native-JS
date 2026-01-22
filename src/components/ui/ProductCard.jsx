@@ -71,21 +71,36 @@ export default function ProductCard({ product }) {
           </View>
 
           <View style={styles.block}>
-            <Text style={styles.label}>Färg:</Text>
+            <Text style={styles.label}>Ej tillgängliga:</Text>
             <View style={styles.rowGap}>
-              {(product.colors || []).map((c) => (
-                <View
-                  key={c}
-                  style={[
-                    styles.colorDot,
-                    c === "röd" && styles.red,
-                    c === "svart" && styles.black,
-                    c === "vit" && styles.white,
-                  ]}
-                />
-              ))}
+              {["röd", "svart", "vit"].map((color) => {
+                const unavailable = !product.colors.includes(color);
+
+                return (
+                  <View
+                    key={`unavailable-${color}`}
+                    style={[
+                      styles.colorDot,
+                      color === "röd" && styles.red,
+                      color === "svart" && styles.black,
+                      color === "vit" && styles.white,
+                      unavailable && styles.colorUnavailable,
+                    ]}
+                  >
+                    {unavailable && (
+                      <>
+                        <View style={styles.crossLine1} />
+                        <View style={styles.crossLine2} />
+                      </>
+                    )}
+
+                  </View>
+                );
+              })}
             </View>
           </View>
+
+
         </View>
 
         <Pressable style={styles.buyBtn} onPress={() => {}}>
@@ -295,4 +310,22 @@ const styles = StyleSheet.create({
     color: colors.fg,
     fontWeight: "800",
   },
+  crossLine1: {
+    position: "absolute",
+    width: "100%",
+    height: 2,
+    backgroundColor: colors.line,
+    top: "50%", 
+    transform: [{ rotate: "45deg" }],
+  },
+
+  crossLine2: {
+    position: "absolute",
+    width: "100%",
+    height: 2,
+    backgroundColor: colors.line,
+    top: "50%", 
+    transform: [{ rotate: "-45deg" }],
+  },
+
 });
