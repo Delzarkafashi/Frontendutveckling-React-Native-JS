@@ -1,12 +1,16 @@
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View, } from "react-native";
+import { useState } from "react";
 import { colors } from "../../theme/colors";
 import { calcDiscountPrice } from "../../functions/calcDiscountPrice";
 import { getProductImageSource, getShortDescription } from "../../utils/productCardHelpers";
+import { getImageSourceByColor } from "../../utils/productImageHelpers";
+
 
 export default function ProductCard({ product }) {
   if (!product) return null;
 
-  const imgSource = getProductImageSource(product.image);
+  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+  const imgSource = getImageSourceByColor(product.image, selectedColor);
   const shortDesc = getShortDescription(product.description, 10);
 
   const discounted = calcDiscountPrice(product);
@@ -17,21 +21,17 @@ export default function ProductCard({ product }) {
     <View style={styles.parent}>
       <View style={[styles.card, isOut && styles.cardOut]}>
         <Text style={styles.title}>{product.name}</Text>
-
         <View style={styles.imageWrap}>
           <View style={[styles.badge, !hasDiscount && styles.badgeHidden]}>
             <Text style={styles.badgeText}>-{product.discountPercent}%</Text>
           </View>
-
           <Image source={imgSource} style={styles.image} resizeMode="cover" />
-
           {isOut ? (
             <View style={styles.outOverlay}>
               <Text style={styles.outText}>Slut i lager</Text>
             </View>
           ) : null}
         </View>
-
         <View style={styles.descWrap}>
           <Text style={styles.desc} numberOfLines={3}>
             {shortDesc}
@@ -47,10 +47,8 @@ export default function ProductCard({ product }) {
           >
             {product.basePrice} kr
           </Text>
-
           <Text style={styles.discountedPrice}>{discounted} kr</Text>
         </View>
-
         <View style={styles.metaWrap}>
           <View style={styles.block}>
             <Text style={styles.label}>Storlek:</Text>
@@ -69,16 +67,16 @@ export default function ProductCard({ product }) {
               })}
             </View>
           </View>
-
           <View style={styles.block}>
             <Text style={styles.label}>Ej tillgängliga:</Text>
             <View style={styles.rowGap}>
               {["röd", "svart", "vit"].map((color) => {
                 const unavailable = !product.colors.includes(color);
-
                 return (
-                  <View
-                    key={`unavailable-${color}`}
+                  <Pressable
+                    key={color}
+                    disabled={unavailable}
+                    onPress={() => setSelectedColor(color)}
                     style={[
                       styles.colorDot,
                       color === "röd" && styles.red,
@@ -93,16 +91,12 @@ export default function ProductCard({ product }) {
                         <View style={styles.crossLine2} />
                       </>
                     )}
-
-                  </View>
+                  </Pressable>
                 );
               })}
             </View>
           </View>
-
-
         </View>
-
         <Pressable style={styles.buyBtn} onPress={() => {}}>
           <Text style={styles.buyText}>Köp</Text>
         </Pressable>
