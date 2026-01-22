@@ -1,27 +1,30 @@
 import { FlatList, StyleSheet, Text, View, useWindowDimensions } from "react-native";
-import { useEffect, useState } from "react";
 import { colors } from "../theme/colors";
-import { fetchProducts } from "../data/productsApi";
 import ProductCard from "../components/ui/ProductCard";
+import { useProducts } from "../utils/useProducts";
 
 export default function ProductsScreen() {
-  const [products, setProducts] = useState([]);
   const { width } = useWindowDimensions();
+  const { products, loading } = useProducts();
 
   const CARD_WIDTH = 320;
   const GAP = 24;
   const numColumns = Math.max(1, Math.floor(width / (CARD_WIDTH + GAP)));
 
-  useEffect(() => {
-    fetchProducts().then(setProducts);
-  }, []);
+  if (loading) {
+    return (
+      <View style={styles.box}>
+        <Text style={styles.title}>Laddar produkter...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.box}>
       <Text style={styles.title}>Produkter</Text>
 
       <FlatList
-        key={numColumns} 
+        key={numColumns}
         data={products}
         numColumns={numColumns}
         keyExtractor={(item) => item.id}
@@ -32,6 +35,7 @@ export default function ProductsScreen() {
     </View>
   );
 }
+
 
 const styles = StyleSheet.create({
   box: {

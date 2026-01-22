@@ -1,98 +1,90 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { colors } from "../../theme/colors";
 import { calcDiscountPrice } from "../../functions/calcDiscountPrice";
+import { getProductImageSource, getShortDescription } from "../../utils/productCardHelpers";
 
 export default function ProductCard({ product }) {
   if (!product) return null;
 
-  const discounted = calcDiscountPrice(product);
+  const imgSource = getProductImageSource(product.image);
+  const shortDesc = getShortDescription(product.description, 10);
 
-  const fullDesc = (product.description || "").trim();
-  const words = fullDesc ? fullDesc.split(" ") : [];
-  const shortDesc =
-    words.length > 10 ? words.slice(0, 10).join(" ") + " ..." : fullDesc;
+  const discounted = calcDiscountPrice(product);
+  const hasDiscount = product.discountPercent > 0;
+  const isOut = !product.inStock;
 
   return (
     <View style={styles.parent}>
-      <View style={[styles.card, !product.inStock && styles.cardOut]}>
+      <View style={[styles.card, isOut && styles.cardOut]}>
         <Text style={styles.title}>{product.name}</Text>
 
         <View style={styles.imageWrap}>
-          {product.discountPercent > 0 ? (
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>
-                -{product.discountPercent}%
-              </Text>
-            </View>
-          ) : null}
+          <View style={[styles.badge, !hasDiscount && styles.badgeHidden]}>
+            <Text style={styles.badgeText}>-{product.discountPercent}%</Text>
+          </View>
 
-          <Image
-            source={{ uri: product.image }}
-            style={[styles.image, !product.inStock && styles.imageOut]}
-            resizeMode="cover"
-          />
+          <Image source={imgSource} style={styles.image} resizeMode="cover" />
 
-          {!product.inStock ? (
+          {isOut ? (
             <View style={styles.outOverlay}>
               <Text style={styles.outText}>Slut i lager</Text>
             </View>
           ) : null}
         </View>
 
-        <Text style={styles.desc}>{shortDesc}</Text>
+        <View style={styles.descWrap}>
+          <Text style={styles.desc} numberOfLines={3}>
+            {shortDesc}
+          </Text>
+        </View>
 
         <View style={styles.priceWrap}>
-          {discounted !== product.basePrice ? (
-            <>
-              <Text style={styles.originalPrice}>
-                {product.basePrice} kr
-              </Text>
-              <Text style={styles.discountedPrice}>
-                {discounted} kr
-              </Text>
-            </>
-          ) : (
-            <Text style={styles.discountedPrice}>
-              {product.basePrice} kr
-            </Text>
-          )}
+          <Text
+            style={[
+              styles.originalPrice,
+              !hasDiscount && styles.originalPricePlaceholder,
+            ]}
+          >
+            {product.basePrice} kr
+          </Text>
+
+          <Text style={styles.discountedPrice}>{discounted} kr</Text>
         </View>
 
-        <View style={styles.rowCenter}>
-          <Text style={styles.label}>Storlek:</Text>
-          <View style={styles.rowGap}>
-            {["S", "M", "L"].map((size) => {
-              const unavailable = !product.sizes.includes(size);
-              return (
-                <View
-                  key={size}
-                  style={[
-                    styles.sizeBtn,
-                    unavailable && styles.sizeUnavailable,
-                  ]}
-                >
-                  <Text style={styles.sizeText}>{size}</Text>
-                  {unavailable ? <View style={styles.unavailableLine} /> : null}
-                </View>
-              );
-            })}
+        <View style={styles.metaWrap}>
+          <View style={styles.block}>
+            <Text style={styles.label}>Storlek:</Text>
+            <View style={styles.rowGap}>
+              {["S", "M", "L"].map((size) => {
+                const unavailable = !product.sizes.includes(size);
+                return (
+                  <View
+                    key={size}
+                    style={[styles.sizeBtn, unavailable && styles.sizeUnavailable]}
+                  >
+                    <Text style={styles.sizeText}>{size}</Text>
+                    {unavailable ? <View style={styles.unavailableLine} /> : null}
+                  </View>
+                );
+              })}
+            </View>
           </View>
-        </View>
 
-        <View style={styles.rowCenter}>
-          <Text style={styles.label}>Färg:</Text>
-          <View style={styles.rowGap}>
-            {(product.colors || []).map((c) => (
-              <View
-                key={c}
-                style={[
-                  styles.colorDot,
-                  c === "röd" && styles.red,
-                  c === "svart" && styles.black,
-                  c === "vit" && styles.white,
-                ]}
-              />
-            ))}
+          <View style={styles.block}>
+            <Text style={styles.label}>Färg:</Text>
+            <View style={styles.rowGap}>
+              {(product.colors || []).map((c) => (
+                <View
+                  key={c}
+                  style={[
+                    styles.colorDot,
+                    c === "röd" && styles.red,
+                    c === "svart" && styles.black,
+                    c === "vit" && styles.white,
+                  ]}
+                />
+              ))}
+            </View>
           </View>
         </View>
 
@@ -103,6 +95,7 @@ export default function ProductCard({ product }) {
     </View>
   );
 }
+
 
 const styles = StyleSheet.create({
   parent: {
@@ -122,7 +115,7 @@ const styles = StyleSheet.create({
     paddingLeft: 12,
   },
   cardOut: {
-    opacity: 0.9,
+    opacity: 0.92,
   },
   title: {
     textAlign: "center",
@@ -130,6 +123,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: colors.fg,
     marginBottom: 10,
+    minHeight: 24,
   },
   imageWrap: {
     alignSelf: "center",
@@ -138,14 +132,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: "hidden",
     position: "relative",
-    marginBottom: 8,
+    marginBottom: 10,
   },
   image: {
     width: "100%",
     height: "100%",
-  },
-  imageOut: {
-    opacity: 0.45,
   },
   outOverlay: {
     position: "absolute",
@@ -179,34 +170,54 @@ const styles = StyleSheet.create({
     backgroundColor: "#e11d48",
     zIndex: 2,
   },
+  badgeHidden: {
+    opacity: 0,
+  },
   badgeText: {
     color: "#ffffff",
     fontWeight: "800",
     fontSize: 12,
+  },
+
+  descWrap: {
+    minHeight: 54,
+    justifyContent: "center",
+    marginBottom: 10,
   },
   desc: {
     textAlign: "center",
     color: colors.muted,
     paddingRight: 8,
     paddingLeft: 8,
-    marginBottom: 10,
+    lineHeight: 18,
   },
+
   priceWrap: {
+    minHeight: 54,
     alignItems: "center",
-    gap: 4,
+    justifyContent: "center",
     marginBottom: 12,
   },
   originalPrice: {
     color: "#e11d48",
     textDecorationLine: "line-through",
     fontWeight: "700",
+    marginBottom: 4,
+  },
+  originalPricePlaceholder: {
+    opacity: 0,
   },
   discountedPrice: {
     color: colors.fg,
     fontWeight: "800",
     fontSize: 17,
   },
-  rowCenter: {
+
+  metaWrap: {
+    minHeight: 120,
+    justifyContent: "center",
+  },
+  block: {
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 10,
@@ -222,6 +233,7 @@ const styles = StyleSheet.create({
     gap: 10,
     justifyContent: "center",
   },
+
   sizeBtn: {
     paddingTop: 6,
     paddingRight: 12,
@@ -233,6 +245,8 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     position: "relative",
     overflow: "hidden",
+    minWidth: 38,
+    alignItems: "center",
   },
   sizeText: {
     color: colors.fg,
@@ -249,6 +263,7 @@ const styles = StyleSheet.create({
     height: 2,
     backgroundColor: "#e11d48",
   },
+
   colorDot: {
     width: 20,
     height: 20,
@@ -265,6 +280,7 @@ const styles = StyleSheet.create({
   white: {
     backgroundColor: "white",
   },
+
   buyBtn: {
     height: 42,
     borderWidth: 1,
@@ -273,7 +289,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 12,
+    marginTop: "auto",
   },
   buyText: {
     color: colors.fg,
